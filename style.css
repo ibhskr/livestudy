@@ -1,0 +1,100 @@
+/* Reset the browser's default spacing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+ 
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #ffffff;
+  background: linear-gradient(135deg, #0f172a, #312e81, #0f172a);
+  background-size: 300% 300%;
+  animation: moveBackground 12s ease infinite;
+  min-height: 100vh;
+}
+ 
+/* Flexbox centres everything on the screen */
+.banner {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 24px;
+  padding: 32px 16px;
+}
+ 
+.logo { font-size: 1.6rem; font-weight: 700; }
+.logo span, .highlight { color: #fbbf24; }
+ 
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50px;
+  font-size: 0.9rem;
+}
+ 
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ef4444;
+  animation: blink 1.2s infinite;
+}
+ 
+/* clamp(smallest, preferred, largest) resizes text with the screen */
+h1 {
+  font-size: clamp(2rem, 6vw, 4rem);
+  line-height: 1.2;
+  max-width: 800px;
+}
+ 
+.tagline { font-size: 1.15rem; color: #c7d2fe; }
+ 
+.countdown {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+ 
+.box {
+  width: 110px;
+  padding: 18px 8px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+ 
+.box strong { display: block; font-size: 2.4rem; }
+.box small { color: #c7d2fe; text-transform: uppercase; }
+ 
+footer { margin-top: 24px; font-size: 0.85rem; color: #a5b4fc; }
+ 
+/* Used by JavaScript to hide the countdown after launch */
+.hidden { display: none; }
+ 
+@keyframes blink {
+  50% { opacity: 0.2; }
+}
+ 
+@keyframes moveBackground {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+ 
+/* Two boxes per row on small phones */
+@media (max-width: 500px) {
+  .countdown { display: grid; grid-template-columns: 1fr 1fr; }
+}
+ 
+/* Respect users who turn off animations */
+@media (prefers-reduced-motion: reduce) {
+  body, .dot { animation: none; }
+}
+ 
